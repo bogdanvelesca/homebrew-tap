@@ -1,11 +1,17 @@
 cask "bridgebell" do
-  version "1.0.1"
-  sha256 "30bb76c902a7352f26a9b4583b8e618d5221d8a5d1ab922107d7eaaf3ae9d308"
+  version "1.1.2"
+  sha256 "a4bddd360050be8ffc2d8c79f46929ea5e7e172d13816e8c2ee14ea20349d777"
 
-  url "https://github.com/bogdanvelesca/bridgebell-protocol/releases/download/v#{version}/BridgeBell-macOS-#{version}.dmg"
+  url "https://github.com/bogdanvelesca/bridgebell-protocol/releases/download/v#{version}/BridgeBell-macOS-#{version}.dmg",
+      verified: "github.com/bogdanvelesca/bridgebell-protocol/"
   name "BridgeBell"
-  desc "Zero-server, E2E-encrypted Mac companion for BridgeBell on iPhone (Claude Code, Codex, MCP)"
-  homepage "https://bridgebell.app"
+  desc "Zero-server iPhone companion for local MCP coding agents"
+  homepage "https://bridgebell.app/"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
 
   depends_on macos: ">= :sonoma"
 
